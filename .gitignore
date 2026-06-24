@@ -1,0 +1,62 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Conda
+.conda/
+conda-meta/
+
+# Backend uploads / runtime data
+backend/uploads/*
+!backend/uploads/.gitkeep
+!backend/uploads/index.json
+*.log
+logs/
+
+# Node / Frontend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Vite / frontend build output
+frontend/dist/
+frontend/.vite/
+dist/
+.vite/
+
+# Docker / local overrides
+docker-compose.override.yml
+
+# Build / cache
+.cache/
+tmp/
+temp/

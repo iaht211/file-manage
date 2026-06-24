@@ -1,0 +1,11 @@
+name: file-manage-backend
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - fastapi
+      - "uvicorn[standard]"
+      - python-multipart
+      - pydantic-settings

@@ -1,0 +1,43 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: file-manage-backend
+    restart: unless-stopped
+    environment:
+      APP_NAME: file-manage-backend
+      ENV: production
+      HOST: 0.0.0.0
+      PORT: 8000
+      UPLOAD_DIR: /app/uploads
+      MAX_UPLOAD_SIZE_MB: 5120
+      ALLOWED_EXTENSIONS: .zip
+      CORS_ORIGINS: http://localhost,http://localhost:80
+    volumes:
+      # Lưu file ZIP ra thư mục backend/uploads trên máy host để không mất dữ liệu khi container restart/recreate.
+      - ./backend/uploads:/app/uploads
+    expose:
+      - "8000"
+    networks:
+      - file-manage-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: file-manage-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      # Mount config Nginx để reverse proxy /api sang backend và serve React app.
+      - ./nginx/file-manage.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+    networks:
+      - file-manage-network
+
+networks:
+  file-manage-network:
+    driver: bridge
